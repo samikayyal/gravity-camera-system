@@ -29,7 +29,7 @@ uniform sample but regresses on the reviewed frames and costs more CPU time.
 To save a 30-second clip with the recommended nano settings:
 
 ```powershell
-uv run predict.py --video data/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
+uv run predict.py --video data/evaluation/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
 ```
 
 Output is saved under `runs/predict/`; omit `--no-play` to open it in VLC.
@@ -63,8 +63,12 @@ Place the following local files under `data/`:
 
 ```text
 data/
-  camera_1_1.mp4
-  camera_1_2.mp4
+  training/
+    camera_1_1.mp4
+    camera_1_2.mp4
+  evaluation/
+    camera_1_3.mp4
+    Camera 3.mp4
   annotations/
     camera_1_1_frames.zip
     camera_1_1.zip
@@ -82,6 +86,33 @@ remain local. Git contains code, the lock file, split metadata, numeric results,
 and documentation. Do not force-add `data/`, `runs/`, or model weights.
 
 ## Prepare the dataset
+
+### Browse recordings and their annotated frames
+
+Open the recording's named folder under `data/training/` or `data/evaluation/`.
+It contains the video and a `frames/` folder with the original sampled images.
+The video inside the folder and the same-named video one level up are hard links
+to the same file. The split describes the recording's use. The original
+experiment's per-frame training and validation assignments still live in its
+frozen manifest.
+
+For completed annotations, open `reviewed/annotated_frames/` to see green
+person boxes, or `reviewed/labels/` for the editable YOLO coordinates.
+The image names match `frames/`. Model-generated previews use orange boxes
+and live under `model_suggestions/annotated_frames/`. The `cvat/` folder holds
+the frame upload archive when available.
+
+After reviewing every frame in a CVAT task, export **Ultralytics YOLO Detection**
+annotations and run the following with the recording directory and downloaded ZIP.
+Images can be omitted from the export. The importer checks its frame inventory,
+saves the source ZIP and creates matched labels and annotated frames. A revised
+export goes into a separate `reviewed-<hash>/` folder.
+
+```powershell
+uv run import_reviewed_frames.py "data/training/camera_1_20261114_1800-1830" "C:/path/to/cvat-export.zip"
+```
+
+### Rebuild the frozen training dataset
 
 ```powershell
 uv run prepare_dataset.py --audit-only

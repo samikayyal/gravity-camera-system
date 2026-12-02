@@ -77,7 +77,9 @@ def audit_sources(data_dir):
     for day, (image_zip, label_zip, video_name, prefix, expected) in SOURCES.items():
         image_path = data_dir / "annotations" / image_zip
         label_path = data_dir / "annotations" / label_zip
-        video_path = data_dir / video_name
+        video_path = data_dir / "training" / video_name
+        if not video_path.is_file():
+            video_path = data_dir / video_name
         sources[day] = {p.name: sha256(p) for p in [image_path, label_path, video_path]}
         cap = cv2.VideoCapture(str(video_path))
         try:
