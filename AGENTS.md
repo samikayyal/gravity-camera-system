@@ -14,6 +14,16 @@ review images under `.scratch/`. This directory is local and ignored by Git.
 Keep maintained program code, tests, configuration, and durable documentation
 in their normal project locations; keep training outputs and checkpoints in `runs/`.
 
+## GitHub workflow
+
+- Before starting a new issue, check GitHub for open pull requests. Merge them
+  and update local `main` from GitHub before beginning the issue. If a PR is
+  blocked, resolve or report the blocker before moving on to the new issue.
+- At the end of every turn, fetch from GitHub, integrate upstream changes,
+  commit any outstanding project changes in scope, and push the current branch.
+  Verify that local `HEAD` matches its GitHub branch before replying.
+  If synchronization fails, report what remains local and why.
+
 ## Agent skills
 
 ### Issue tracker
