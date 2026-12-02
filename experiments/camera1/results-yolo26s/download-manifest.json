@@ -1,0 +1,84 @@
+{
+  "source_folder_url": "https://drive.google.com/drive/folders/1fOoLDv1L-SAqo7SMvNA2r5s2JNXfIdU4",
+  "note": "Downloaded final checkpoints and run metadata; periodic epoch checkpoints remain in Drive.",
+  "files": [
+    {
+      "path": "training-summary.json",
+      "drive_id": "1adCVMnIxJk57LVBmQAmsz8kQK4Yb_0un",
+      "bytes": 260,
+      "sha256": "bf078cac872ba0d11588184792c92acc2ceda6f9fec1f7da2072919e4de6adc4"
+    },
+    {
+      "path": "best-evaluation.json",
+      "drive_id": "1pZBiUEh_O0TT1RPIS8tVlTeG3n9XIoNl",
+      "bytes": 835,
+      "sha256": "ce9834e20708c2a6787a8bc4f76f712422dabfd43c8452448ee84c6ef92a63e7"
+    },
+    {
+      "path": "last-evaluation.json",
+      "drive_id": "1gAVD5kvePNbd-c-87A0ssTIEYDgRNNBn",
+      "bytes": 836,
+      "sha256": "0cb20b0fb92b378f863c1147c3a42285e5c3cc980457a80faed32619226a72c2"
+    },
+    {
+      "path": "request.json",
+      "drive_id": "1IEFC2Vq8iZw7h0jZYhSXssBPqWIkyknI",
+      "bytes": 62192,
+      "sha256": "c4eb7696d4ecb220c80d93e8e1fc52e58a96319cc240f439ccfad4bf655eae0f"
+    },
+    {
+      "path": "training/results.csv",
+      "drive_id": "1762sFTkpXU48hEOlPcSLOyWl9mhytR2e",
+      "bytes": 6114,
+      "sha256": "88892df9734f7f115898a773a28bf5d35fc22744633138c96a1c3f8a06fb2be1"
+    },
+    {
+      "path": "training/args.yaml",
+      "drive_id": "1guTOZY4IKMiWS0KhUGlZDzVrSEATeYAn",
+      "bytes": 1808,
+      "sha256": "43522ab24ee801cc4e79854c5a718917d283ac49404fbedd3f52090fff167eda"
+    },
+    {
+      "path": "training/weights/last.pt",
+      "drive_id": "1B4nGqVITrEnfpOA_LPepqBURi-OD_WTd",
+      "bytes": 20288581,
+      "sha256": "801b472b795caeae61cadce5357379c4ad3b530b1708152a2d78d310fd61e2f2"
+    },
+    {
+      "path": "training/weights/best.pt",
+      "drive_id": "1-IYDvNMHJOjFvBgYivT3TH810w13-D_q",
+      "bytes": 20288581,
+      "sha256": "3f096f98cfe16b0da735544384c7f4d165fe0f217ed2ade2e0c008976b3e493c"
+    },
+    {
+      "path": "best-predictions.json",
+      "drive_id": "13fsD3sK5FajyyeN5SOKl3jhfRsJ0E5Il",
+      "bytes": 36073,
+      "sha256": "9c6295149df82cee4d55be55e15c462cb7e08a73b8210eb89f62da8a32398420"
+    },
+    {
+      "path": "last-predictions.json",
+      "drive_id": "16405bY1UGvzvvjAlWhLCfdzywR_jrnnX",
+      "bytes": 36024,
+      "sha256": "141afcbfa6a5bd2ce347d30f61bdea7c99b3da0b5d3d041c7c1d0a0bd2badfd6"
+    },
+    {
+      "path": "training.log",
+      "drive_id": "1ya8reuhsbl2V1ceqrbIsFbqMYjdexiCM",
+      "bytes": 870207,
+      "sha256": "7d796b37f963f01309f6cdcb01b88072be54a4afd6448ed196c25ce42ca5bf98"
+    },
+    {
+      "path": "pyproject.toml",
+      "drive_id": "10s0NmBBhByA7D7YElC9ODXy8V57IV-uP",
+      "bytes": 205,
+      "sha256": "71b5a9f2be15bf2fed7a892b220dc3fedb13d0413d94e6730f2c6df71ae79e28"
+    },
+    {
+      "path": "uv.lock",
+      "drive_id": "1BhxHKHZ2N06vrhZPXQ82_0jZDAQdvnHr",
+      "bytes": 284371,
+      "sha256": "277b27d14d144b4ca61847025caa8720799f31f370e076a76e8b011d828d5ad5"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "source_drive": "https://drive.google.com/drive/folders/1Ie05oMSd2ekG74faOTLhKdVb5k9Zl7HV",
+  "files": {
+    "comparison.json": "7012418a48c2ed1a0379da44aad591f0f50ae56ff372cfba7d5d68270d869303",
+    "complete.json": "ffb103d391ca63e794bd9ce7b8c5d92c904cb83c7185580fa47078fd992fcb0c",
+    "download-verification.json": "57d942c128a2d530c8b137a0ea709bd925b6113518a31b5e009a296a5e47973e",
+    "plan.json": "5b105a684acf4c8cc709a930a75debbc50425c7bee094185c17b3c4aa0aba377",
+    "baseline_50\\evaluation.json": "3a69da76288520acf34371d688d5a6860b9a95a93d8cbc603ac3f296b69d0bb5",
+    "baseline_50\\predictions.json": "7cb32b31ed32ba73dd6a714b6299a3688acb2399c7f96315d36bbd80ea252376",
+    "long_schedule\\args.yaml": "5d8605d66c2776cd60f74367859b9c68aaa3e81e03e2c510b82abfe0b8c12a74",
+    "long_schedule\\results.csv": "b0d06dc70ffb06b4647d109183c6e7b39f610cbf6614491b5e186b30f4651a48",
+    "long_schedule\\summary.json": "37d6cc0cec7114486d8825cc8b9128ff31164f9ece32dc5d2a2c9a2cbbfdee58",
+    "low_lr_mild_augmentation\\args.yaml": "d6ee349e65c7804db96bb2c40d93195ab516345dd4aa19e24b83a836284805b4",
+    "low_lr_mild_augmentation\\results.csv": "6cb6a4e612344f9ca04ec4955b18b835d616925b8df132e639f0b6fbeb8f0972",
+    "low_lr_mild_augmentation\\summary.json": "5a1705364cada49e229788e088987dff156e88b7577f3edc9e94abfdf29600b5",
+    "recording3-confirmation\\frame-changes.json": "66f70e4cba64c17e965fb9aa660404e899cbf7ac02ef661fa807e316ed3afcc5",
+    "recording3-confirmation\\frozen-selection.json": "6df25336bcdc23eff704677c515ac0352703c43cfb527805fcf669dc303986a5",
+    "recording3-confirmation\\predictions.json": "77d80657e64f35187d38e45078c08e553e4707a87f3e84ff65209648f9122069",
+    "recording3-confirmation\\summary.json": "0ff7325f5e2c73b4e193b67ac819118a72fa0c7f3bf7981d73e4a029034446c2",
+    "long_schedule\\standalone\\evaluation.json": "c528b07fbcf54393bcd2b6f758ee6f182dcfc6b2c8798045ff148bb51e9cb746",
+    "long_schedule\\standalone\\predictions.json": "2a8a4512bd0630df4e2aa3391e9bf94c70799d38dcdb4dde10c920b75674a48a",
+    "low_lr_mild_augmentation\\standalone\\evaluation.json": "694654308fa26416090768eb27ed2830fdc76c663b56c635e1bc15ef46c33aff",
+    "low_lr_mild_augmentation\\standalone\\predictions.json": "2ce6731d9c0b7039b516f9e8b6044b469d39fa3cacd4557bced69f6288fb9eb5"
+  },
+  "helpers": {
+    "collect_gpu_comparison_20261121.py": "1862f50e8c0a07df278c72bcdf9608155e8a8ef5414684edc3f7bb87c8ed009a",
+    "confirm_gpu_comparison_20261121.py": "95acff5c9b9c27fc18c76a797767defde6b48b27c4579deba12caedc48ce6f1f",
+    "confirm_cpu_comparison_20261118.py": "084ddec6906cc9115f03eac4b2cc68d2fae2c902f5676a89c674912dbeb0d588"
+  }
+}

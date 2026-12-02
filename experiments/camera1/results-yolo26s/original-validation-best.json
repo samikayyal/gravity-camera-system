@@ -1,0 +1,42 @@
+{
+  "settings": {
+    "imgsz": 640,
+    "device": 0,
+    "batch": 1,
+    "workers": 0,
+    "rect": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "classes": [
+      0
+    ],
+    "augment": false,
+    "seed": 42,
+    "deterministic": true,
+    "quantize": 32
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.9104686321092824,
+    "metrics/recall(B)": 0.7801418439716312,
+    "metrics/mAP50(B)": 0.9102086038865869,
+    "metrics/mAP50-95(B)": 0.5237351247552383,
+    "fitness": 0.5237351247552383
+  },
+  "fixed_thresholds": {
+    "0.25": {
+      "tp": 124,
+      "fp": 35,
+      "fn": 17,
+      "precision": 0.779874213836478,
+      "recall": 0.8794326241134752
+    },
+    "0.4": {
+      "tp": 114,
+      "fp": 20,
+      "fn": 27,
+      "precision": 0.8507462686567164,
+      "recall": 0.8085106382978723
+    }
+  }
+}

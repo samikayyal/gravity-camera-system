@@ -1,0 +1,8 @@
+{
+  "source_video": "data/camera_1_3.mp4",
+  "source_video_sha256": "21694db6c8feeb70f2f3506f574ada47d34d57a92adae701e07d3ceb5df295f1",
+  "frames_sha256": "8778d987d0db94e6b3bb9edc1db671c893cd51d9524faf54c60fd8853af84c80",
+  "annotations_sha256": "02c6ce90ef52cfe2afb9e8a7c1213d00504e4b642293b43045592cf2197032f4",
+  "sampling_manifest_sha256": "94cd65ab92c7f5c689cd1531f90d3a81b8a45e065257d2e5f01de8a5597084d6",
+  "purpose": "Evaluation only; no training. Uniform and previously reviewed samples reported separately."
+}

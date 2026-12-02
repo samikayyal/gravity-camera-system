@@ -1,0 +1,30 @@
+{
+  "verified": true,
+  "trials_rescored": 54,
+  "validation_images": 51,
+  "winner": "long_schedule",
+  "files": {
+    "comparison.json": "7012418a48c2ed1a0379da44aad591f0f50ae56ff372cfba7d5d68270d869303",
+    "complete.json": "ffb103d391ca63e794bd9ce7b8c5d92c904cb83c7185580fa47078fd992fcb0c",
+    "plan.json": "5b105a684acf4c8cc709a930a75debbc50425c7bee094185c17b3c4aa0aba377",
+    "pyproject.toml": "369292aea94abc4e0462e505c65564a3ee867e5f49b53f1021f2fa33ee966267",
+    "train_comparison.py": "99d38c200d3750cca05690f72343bee4e87b86669f3446daf6fec86524f479c9",
+    "uv.lock": "57f23d51805fb1dfdfdf85be935244e3bace34daef389b97f7b31c6e5b6a4e4a",
+    "baseline_50\\evaluation.json": "3a69da76288520acf34371d688d5a6860b9a95a93d8cbc603ac3f296b69d0bb5",
+    "baseline_50\\predictions.json": "7cb32b31ed32ba73dd6a714b6299a3688acb2399c7f96315d36bbd80ea252376",
+    "long_schedule\\args.yaml": "5d8605d66c2776cd60f74367859b9c68aaa3e81e03e2c510b82abfe0b8c12a74",
+    "long_schedule\\results.csv": "b0d06dc70ffb06b4647d109183c6e7b39f610cbf6614491b5e186b30f4651a48",
+    "long_schedule\\summary.json": "37d6cc0cec7114486d8825cc8b9128ff31164f9ece32dc5d2a2c9a2cbbfdee58",
+    "low_lr_mild_augmentation\\args.yaml": "d6ee349e65c7804db96bb2c40d93195ab516345dd4aa19e24b83a836284805b4",
+    "low_lr_mild_augmentation\\results.csv": "6cb6a4e612344f9ca04ec4955b18b835d616925b8df132e639f0b6fbeb8f0972",
+    "low_lr_mild_augmentation\\summary.json": "5a1705364cada49e229788e088987dff156e88b7577f3edc9e94abfdf29600b5",
+    "long_schedule\\standalone\\evaluation.json": "c528b07fbcf54393bcd2b6f758ee6f182dcfc6b2c8798045ff148bb51e9cb746",
+    "long_schedule\\standalone\\predictions.json": "2a8a4512bd0630df4e2aa3391e9bf94c70799d38dcdb4dde10c920b75674a48a",
+    "long_schedule\\weights\\best.pt": "bd75172604f3625c17e131cd74681ad60f7602942a7f3e8fd5b64ed2994bf789",
+    "long_schedule\\weights\\last.pt": "f3ce3ff33c2f95566d14046bc02f9f30ec60bfef77441d480c0bb9a081b976f0",
+    "low_lr_mild_augmentation\\standalone\\evaluation.json": "694654308fa26416090768eb27ed2830fdc76c663b56c635e1bc15ef46c33aff",
+    "low_lr_mild_augmentation\\standalone\\predictions.json": "2ce6731d9c0b7039b516f9e8b6044b469d39fa3cacd4557bced69f6288fb9eb5",
+    "low_lr_mild_augmentation\\weights\\best.pt": "9bb17f0c17ef5642073b481aea4972d32f7e80f4e787d73bb46715aed04e2449",
+    "low_lr_mild_augmentation\\weights\\last.pt": "1125618a27296af6738742223b7b43a9b0c9a89d290a2e6777ec4fe81ee296df"
+  }
+}

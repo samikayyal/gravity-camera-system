@@ -1,0 +1,41 @@
+{
+  "nano-last": {
+    "native_end2end_before_predict": false,
+    "backend_end2end": false,
+    "nms_call": {
+      "shape": [
+        1,
+        5,
+        8400
+      ],
+      "end2end_argument": false,
+      "bypasses_nms": false
+    }
+  },
+  "nano-best": {
+    "native_end2end_before_predict": false,
+    "backend_end2end": false,
+    "nms_call": {
+      "shape": [
+        1,
+        5,
+        8400
+      ],
+      "end2end_argument": false,
+      "bypasses_nms": false
+    }
+  },
+  "small-best": {
+    "native_end2end_before_predict": false,
+    "backend_end2end": false,
+    "nms_call": {
+      "shape": [
+        1,
+        5,
+        8400
+      ],
+      "end2end_argument": false,
+      "bypasses_nms": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "epochs_completed": 50,
+  "training_seconds": 1296.2487106529998,
+  "checkpoint_sha256": {
+    "last": "801b472b795caeae61cadce5357379c4ad3b530b1708152a2d78d310fd61e2f2",
+    "best": "3f096f98cfe16b0da735544384c7f4d165fe0f217ed2ade2e0c008976b3e493c"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "model": "yolo26s.pt",
+  "initial_model_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+  "parameter_count": 10009784,
+  "settings": {
+    "epochs": 50,
+    "imgsz": 640,
+    "batch": 2,
+    "workers": 0,
+    "device": 0,
+    "seed": 42,
+    "deterministic": true,
+    "amp": false,
+    "cache": false,
+    "plots": false,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 0.0,
+    "close_mosaic": 0,
+    "patience": 0,
+    "save": true,
+    "save_period": 10,
+    "val": true,
+    "rect": false
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_threads": 1,
+    "cuda_available": true,
+    "packages": {
+      "ultralytics": "8.4.204",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "numpy": "2.5.5",
+      "opencv-python": "4.11.0.86",
+      "psutil": "7.2.2"
+    },
+    "process_peak_memory_bytes": null,
+    "process_rss_bytes": 676077568
+  },
+  "gpu": "Tesla T4",
+  "dataset_manifest_sha256": "250bb16c086dbde0b80ebca90b6436e32b853ebd43f5c6da8a92fb4a5a7c54aa"
+}

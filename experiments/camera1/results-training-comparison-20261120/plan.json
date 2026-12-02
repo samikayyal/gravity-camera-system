@@ -1,0 +1,59 @@
+{
+  "common": {
+    "epochs": 150,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 2,
+    "workers": 0,
+    "device": 0,
+    "seed": 42,
+    "deterministic": true,
+    "amp": false,
+    "cache": false,
+    "plots": false,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 0.0,
+    "close_mosaic": 0,
+    "save": true,
+    "save_period": 25,
+    "val": true,
+    "rect": false
+  },
+  "recipes": {
+    "long_schedule": {},
+    "low_lr_mild_augmentation": {
+      "lr0": 0.0003,
+      "mosaic": 0.3,
+      "scale": 0.25,
+      "translate": 0.05,
+      "hsv_h": 0.01,
+      "hsv_s": 0.4,
+      "hsv_v": 0.2
+    }
+  },
+  "pretrained_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+  "dataset_sha256": "250bb16c086dbde0b80ebca90b6436e32b853ebd43f5c6da8a92fb4a5a7c54aa",
+  "gpu": "Tesla T4",
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_threads": 1,
+    "cuda_available": true,
+    "packages": {
+      "ultralytics": "8.4.204",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "numpy": "2.5.5",
+      "opencv-python": "4.11.0.86",
+      "psutil": "7.2.2"
+    },
+    "process_peak_memory_bytes": null,
+    "process_rss_bytes": 648712192
+  },
+  "runner_sha256": "99d38c200d3750cca05690f72343bee4e87b86669f3446daf6fec86524f479c9",
+  "note": "Same seed and pretrained weights for both runs. Recording 3 excluded. Best checkpoint uses trainer mAP50-95. Historical 50-epoch baseline is reevaluated in this runtime."
+}

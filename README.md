@@ -13,6 +13,36 @@ completed: validation mAP50 reached **88.21%**. At confidence 0.25, it detected
 125 of 141 annotated people, with 65 unmatched detections and 16 misses.
 This remains development validation; a new recording is needed for testing.
 
+Follow-up: [recording-3 evaluation](experiments/camera1/RECORDING3-EVALUATION.md)
+and a [50-epoch YOLO26s Colab comparison](experiments/camera1/YOLO26S-RESULTS.md)
+are complete. The larger model improves original validation mAP50 to 91.02%,
+but its recording-3 results do not establish a clear replacement for the nano
+working configuration. These recordings now inform development; another
+untouched recording is needed for final acceptance.
+
+[Inference tuning without new annotations](experiments/camera1/INFERENCE-TUNING.md)
+now improves the primary recording-3 sample with a stricter second suppression
+pass. The CPU candidate is nano `best.pt` at square 640, confidence 0.25, and
+additional NMS IoU 0.30. Small with the same settings performs better on the
+uniform sample but regresses on the reviewed frames and costs more CPU time.
+
+To save a 30-second clip with the recommended nano settings:
+
+```powershell
+uv run predict.py --video data/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
+```
+
+Output is saved under `runs/predict/`; omit `--no-play` to open it in VLC.
+
+The [crop and training follow-up](experiments/camera1/CROPS-AND-TRAINING-2026-11-18.md)
+found no detection improvement from the tested overlapping-crop recipe. Colab
+initially blocked GPU allocation; the local CPU attempt was stopped. Both GPU
+recipes subsequently finished on November 20. The [completed training comparison](experiments/camera1/TRAINING-COMPARISON-RESULTS.md)
+improves original-validation F1 to 88.89%, but the selected longer-schedule model
+falls from 84.21% to 83.43% F1 on the primary recording-3 uniform sample. Keep the
+previous tuned YOLO26s configuration for that sample; the new model improves
+combined F1 and reduces false detections, with worse counting error.
+
 ## Setup
 
 Use Python 3.12 and `uv`. Install the locked environment:
@@ -143,7 +173,7 @@ occupied and empty intervals, small people, and partial occlusion.
 ```powershell
 uv run pytest -q
 uv run ruff check .
-uv run ruff format --check prepare_dataset.py experiment.py evaluate.py train.py tests
+uv run ruff format --check prepare_dataset.py experiment.py evaluate.py train.py predict.py postprocess.py tests
 ```
 
 Tests cover label validity, archive member safety, split separation, stale/corrupt

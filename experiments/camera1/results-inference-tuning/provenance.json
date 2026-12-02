@@ -1,0 +1,24 @@
+{
+  "code_sha256": {
+    "postprocess.py": "fd7318657cbefeb1e7cd0eb3cbd15103a3373899fef21e3a6320ff527ab35a35",
+    "predict.py": "3578da31dacdb30a6817c3dd2b95e6ba1195b2d2bb64c1a7ffa2cbea21acbc76"
+  },
+  "datasets": {
+    "original": "250bb16c086dbde0b80ebca90b6436e32b853ebd43f5c6da8a92fb4a5a7c54aa",
+    "recording3": "38e5ca0f28f297061bed6fafa00f2794fe93918cfa8e30e3ff5f5aed7c045197"
+  },
+  "prediction_files": {
+    "recording3-nano-last-640.json": {
+      "sha256": "1b1d0cb1de1d17dcbb5c9186ec260fd8384a35eb4bb8972feb915f6a16e419e2",
+      "model_sha256": "6004036105fce83d9252e07d3053b8744d7f25fd85b16dd97550fa08071b46a3"
+    },
+    "recording3-nano-best-640.json": {
+      "sha256": "7a42d8c07fb5d7047683bb8a1344815880c3ef08e64e488d6f0a88c0d2178188",
+      "model_sha256": "2324faa4d91124bdfcb3603aa4fdb71966a13f18d05fa78dc9d66d0944992108"
+    },
+    "recording3-small-best-640.json": {
+      "sha256": "3edc4976d8cfd2a85963b84a66c01f12386a6199f5c916c1b9e6ce203d79d7c0",
+      "model_sha256": "3f096f98cfe16b0da735544384c7f4d165fe0f217ed2ade2e0c008976b3e493c"
+    }
+  }
+}

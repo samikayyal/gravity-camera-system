@@ -1,0 +1,25 @@
+{
+  "model_sha256": "3f096f98cfe16b0da735544384c7f4d165fe0f217ed2ade2e0c008976b3e493c",
+  "fraction": 0.65,
+  "crop_layout": "four anchored corners",
+  "internal_edge_margin": 2,
+  "imgsz": 640,
+  "conf_floor": 0.25,
+  "built_in_iou": 0.7,
+  "full_confidences": [
+    0.25,
+    0.35,
+    0.5
+  ],
+  "crop_confidences": [
+    0.25,
+    0.4,
+    0.55,
+    0.7
+  ],
+  "merge_ious": [
+    0.3,
+    0.5
+  ],
+  "selection": "Original validation F1, recall, lower count MAE; prefer full-only on ties"
+}
