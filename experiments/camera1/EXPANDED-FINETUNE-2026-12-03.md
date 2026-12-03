@@ -8,7 +8,7 @@ The [Colab notebook](https://colab.research.google.com/drive/1WkCYE6sxOKSIyP95eM
 
 The trainer selected the checkpoint on the original 51 validation frames. The validation sweep selected confidence 0.15 and second-stage NMS IoU 0.30 by F1, then recall, then headcount error. The existing model used its established confidence of 0.25 and second-stage NMS IoU of 0.30. Both used built-in NMS IoU 0.70 and one-to-one matching at IoU 0.50.
 
-## Held-out results
+## Held-out results with the original annotations
 
 Each pair lists the existing model first and the fine-tuned model second. Headcount error is the mean absolute difference in people per frame.
 
@@ -21,6 +21,19 @@ Each pair lists the existing model first and the fine-tuned model second. Headco
 Both models kept all 57 empty November frames clear. The new model produced a false detection on the single empty recording-3 frame.
 
 As a separate check on the weight change, rescoring the new model's saved boxes at the existing model's 0.25 confidence gave F1 of 82.73%, 88.82%, and 92.04% on the three groups respectively. This comparison used the existing operating point after the run. The primary results above use the settings selected before holdout evaluation.
+
+## November holdout after annotation review
+
+The owner reviewed the fine-tuned detector's 26 flagged November frames. The approved review removed one partial-person annotation from each of frames 048, 050 (left), and 081. In 094 each edge moved 30% of the distance from the original annotation to the fine-tuned prediction. In 103 the top edge moved up 26 source pixels. The revised local export is `reviewed-3dca3adce993/cvat_export.zip` under the 18:30–19:00 recording. Exactly five label files changed across 120 frames, reducing the number of annotated people from 121 to 118.
+
+Both models were rescored using their saved predictions and original operating points. The review used the fine-tuned predictions, including for the adjustment in 094, so this is a development comparison. A new recording would provide an independent check.
+
+| Model | Matched people | Missed people | False detections | Detection F1 | Mean absolute headcount error |
+|---|---:|---:|---:|---:|---:|
+| Existing | 85 | 33 | 5 | 81.73% | 0.250 |
+| Fine-tuned | 94 | 24 | 12 | 83.93% | 0.167 |
+
+Per-frame results and source checksums are in `november-rescore-3dca3adce993.json` in the local run directory.
 
 ## Artifacts and verification
 
