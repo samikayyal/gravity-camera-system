@@ -16,13 +16,15 @@ in their normal project locations; keep training outputs and checkpoints in `run
 
 ## GitHub workflow
 
-- Before starting a new issue, check GitHub for open pull requests. Merge them
-  and update local `main` from GitHub before beginning the issue. If a PR is
-  blocked, resolve or report the blocker before moving on to the new issue.
-- At the end of every turn, fetch from GitHub, integrate upstream changes,
-  commit any outstanding project changes in scope, and push the current branch.
-  Verify that local `HEAD` matches its GitHub branch before replying.
-  If synchronization fails, report what remains local and why.
+- Ask for explicit approval before merging any pull request. Before starting a
+  new issue, check for open PRs. If any are open, identify them and wait for
+  the user's decision. Merge the approved PRs and update local `main` before
+  starting the issue, unless the user directs otherwise.
+- When a feature, bug fix, or comparable unit of work is complete, summarize
+  the changes and ask whether to sync them to GitHub. Wait for explicit approval
+  before fetching and integrating upstream changes, committing the in-scope
+  work, and pushing the current branch. After pushing, verify that local
+  `HEAD` matches the branch on GitHub. A turn ending is not a sync trigger.
 
 ## Agent skills
 
