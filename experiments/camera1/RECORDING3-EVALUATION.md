@@ -44,10 +44,10 @@ evaluation from one additional recording, not a production-readiness guarantee.
 
 ## Annotation and dataset verification
 
-- Image archive: `data/annotations/camera_1_2_3_frames.zip`.
-- Label archive: `data/annotations/camera_1_2_3.zip`.
-- Both archives correspond to source video `camera_1_3.mp4`; the archive stem
-  preserves the owner's downloaded naming.
+- Image archive at `data/recordings/camera-01/camera_1_3/frames/camera_1_2_3_frames.zip`.
+- Label archive at `data/recordings/camera-01/camera_1_3/reviewed/cvat_export.zip`,
+  originally downloaded as `camera_1_2_3.zip`.
+- Both archives correspond to the `camera_1_3.mp4` video in the recording folder.
 - All 80 inventory entries are unique and match the prepared frame manifest.
   Image hashes, dimensions, decoding, and ZIP CRC checks passed.
 - All labels use class 0, `person`. All 235 boxes are finite, positive, and inside
@@ -67,7 +67,7 @@ evaluation from one additional recording, not a production-readiness guarantee.
   selected partial-person cases were also viewed individually. This is a visual
   sanity check, not independent re-annotation of every box.
 
-Dataset files are isolated under `data/camera1-recording3-evaluation/` with
+Dataset files are stored under `data/datasets/camera-01/recording-3-evaluation/` with
 separate uniform/reviewed lists and YAML files, original-resolution JPEGs, labels,
 and a provenance manifest. The original training/validation dataset and downloaded
 ZIPs were not changed. The CVAT export's `train.txt` is only its image inventory;

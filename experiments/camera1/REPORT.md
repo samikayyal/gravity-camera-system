@@ -152,7 +152,7 @@ Committed numeric artifacts in [results/](results/):
 
 Private local artifacts:
 
-- Dataset: `data/fine-tuning/`.
+- Dataset: `data/datasets/camera-01/frozen-training/`.
 - Checkpoints: `runs/camera1-smoke/training/weights/{last,best}.pt`.
 - Nine side-by-side comparisons:
   `runs/camera1-smoke-evaluation/visuals/comparison_*.jpg`.

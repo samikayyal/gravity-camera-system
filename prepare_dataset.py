@@ -12,6 +12,9 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parent
+DATA_ROOT = ROOT / "data"
+FROZEN_DATASET = DATA_ROOT / "datasets" / "camera-01" / "frozen-training"
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 SOURCES = {
     "day1": ("camera_1_1_frames.zip", "camera_1_1.zip", "camera_1_1.mp4", "cam01_", 59),
     "day2": (
@@ -72,15 +75,34 @@ def indexed_members(archive, suffixes):
     return members
 
 
+def source_paths(data_dir, image_zip, label_zip, video_name):
+    recording = data_dir / "recordings" / "camera-01" / Path(video_name).stem
+    if recording.is_dir():
+        return (
+            recording / "frames" / image_zip,
+            recording / "reviewed" / "cvat_export.zip",
+            recording / video_name,
+        )
+
+    annotations = data_dir / "annotations"
+    video = data_dir / "training" / video_name
+    if not video.is_file():
+        video = data_dir / video_name
+    return annotations / image_zip, annotations / label_zip, video
+
+
 def audit_sources(data_dir):
     rows, sources, seen_hashes = [], {}, {}
     for day, (image_zip, label_zip, video_name, prefix, expected) in SOURCES.items():
-        image_path = data_dir / "annotations" / image_zip
-        label_path = data_dir / "annotations" / label_zip
-        video_path = data_dir / "training" / video_name
-        if not video_path.is_file():
-            video_path = data_dir / video_name
-        sources[day] = {p.name: sha256(p) for p in [image_path, label_path, video_path]}
+        image_path, label_path, video_path = source_paths(
+            data_dir, image_zip, label_zip, video_name
+        )
+        # Preserve the original archive names in the frozen provenance.
+        sources[day] = {
+            image_zip: sha256(image_path),
+            label_zip: sha256(label_path),
+            video_name: sha256(video_path),
+        }
         cap = cv2.VideoCapture(str(video_path))
         try:
             fps = cap.get(cv2.CAP_PROP_FPS)
@@ -93,7 +115,7 @@ def audit_sources(data_dir):
                 raise ValueError(f"{day}: extraction count differs from expected {expected}")
             timestamps = np.linspace(0, max(0, duration - 1), count)
             with ZipFile(image_path) as images, ZipFile(label_path) as labels:
-                image_members = indexed_members(images, {".jpg", ".jpeg", ".png"})
+                image_members = indexed_members(images, IMAGE_SUFFIXES)
                 text_members = indexed_members(labels, {".txt"})
                 yaml_members = indexed_members(labels, {".yaml"})
                 config = yaml.safe_load(labels.read(yaml_members["data.yaml"]))
@@ -247,9 +269,10 @@ def materialize(manifest, data_dir, output):
             raise ValueError("Generated data.yaml was modified")
         return
     output.mkdir(parents=True)
-    for day, (image_zip, *_) in SOURCES.items():
-        with ZipFile(data_dir / "annotations" / image_zip) as archive:
-            members = indexed_members(archive, {".jpg", ".jpeg", ".png"})
+    for day, (image_zip, label_zip, video_name, _, _) in SOURCES.items():
+        image_path, _, _ = source_paths(data_dir, image_zip, label_zip, video_name)
+        with ZipFile(image_path) as archive:
+            members = indexed_members(archive, IMAGE_SUFFIXES)
             for row in manifest["rows"]:
                 if row["day"] != day or row["split"] == "excluded":
                     continue
@@ -276,9 +299,9 @@ def dataset_yaml(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    parser.add_argument("--data-dir", type=Path, default=DATA_ROOT)
     parser.add_argument("--config", type=Path, default=ROOT / "experiments/camera1/split.json")
-    parser.add_argument("--output", type=Path, default=ROOT / "data/fine-tuning")
+    parser.add_argument("--output", type=Path, default=FROZEN_DATASET)
     parser.add_argument("--audit-only", action="store_true")
     args = parser.parse_args()
     audit = audit_sources(args.data_dir)

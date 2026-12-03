@@ -29,7 +29,7 @@ uniform sample but regresses on the reviewed frames and costs more CPU time.
 To save a 30-second clip with the recommended nano settings:
 
 ```powershell
-uv run predict.py --video data/evaluation/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
+uv run predict.py --video data/recordings/camera-01/camera_1_3/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
 ```
 
 Output is saved under `runs/predict/`; omit `--no-play` to open it in VLC.
@@ -59,27 +59,11 @@ through `uv run`.
 
 ## Private source files
 
-Place the following local files under `data/`:
-
-```text
-data/
-  training/
-    camera_1_1.mp4
-    camera_1_2.mp4
-  evaluation/
-    camera_1_3.mp4
-    Camera 3.mp4
-  annotations/
-    camera_1_1_frames.zip
-    camera_1_1.zip
-    camera_1_2_1_frames.zip
-    camera_1_2_1.zip
-```
-
-`camera_1_2_1.zip` is the corrected Day 2 export, confirmed by the owner despite
-the absence of `(2)` in its filename. The checked-in manifest records the exact
-hashes. The local pretrained weights are `yolo26n.pt`; scripts require this file
-to exist and record its hash rather than silently downloading a replacement.
+See the [data folder layout](docs/data-layout.md) for the directory tree, the
+source files needed for the frozen experiment, and where to find recordings,
+CVAT exports, and YOLO datasets. Keep the local pretrained weights at
+`yolo26n.pt` in the repository root. The experiment scripts require that file
+and record its hash.
 
 Source videos, frames, annotation ZIPs, rendered comparisons, and checkpoints
 remain local. Git contains code, the lock file, split metadata, numeric results,
@@ -89,18 +73,11 @@ and documentation. Do not force-add `data/`, `runs/`, or model weights.
 
 ### Browse recordings and their annotated frames
 
-Open the recording's named folder under `data/training/` or `data/evaluation/`.
-It contains the video and a `frames/` folder with the original sampled images.
-The video inside the folder and the same-named video one level up are hard links
-to the same file. The split describes the recording's use. The original
-experiment's per-frame training and validation assignments still live in its
-frozen manifest.
-
-For completed annotations, open `reviewed/annotated_frames/` to see green
-person boxes, or `reviewed/labels/` for the editable YOLO coordinates.
-The image names match `frames/`. Model-generated previews use orange boxes
-and live under `model_suggestions/annotated_frames/`. The `cvat/` folder holds
-the frame upload archive when available.
+Open the recording's named folder under `data/recordings/<camera>/`. Upload
+the ZIP in `frames/` to CVAT. To browse completed annotations, open
+`reviewed/annotated_frames/` for green boxes or `reviewed/labels/` for YOLO
+coordinates. Model suggestions have orange boxes and live under
+`model_suggestions/annotated_frames/` when available.
 
 After reviewing every frame in a CVAT task, export **Ultralytics YOLO Detection**
 annotations and run the following with the recording directory and downloaded ZIP.
@@ -109,7 +86,7 @@ saves the source ZIP and creates matched labels and annotated frames. A revised
 export goes into a separate `reviewed-<hash>/` folder.
 
 ```powershell
-uv run import_reviewed_frames.py "data/training/camera_1_20261114_1800-1830" "C:/path/to/cvat-export.zip"
+uv run import_reviewed_frames.py "data/recordings/camera-01/camera_1_20261114_1800-1830" "C:/path/to/cvat-export.zip"
 ```
 
 ### Rebuild the frozen training dataset
@@ -145,10 +122,11 @@ contains 141 boxes and 16 empty frames. Block selection used only source images
 and annotations and was frozen before inference. The long same-session activity
 means these splits are still correlated. A later recording is needed for testing.
 
-Output is `data/fine-tuning/`, containing matching `images/train`, `images/val`,
-`labels/train`, `labels/val`, `data.yaml`, and `manifest.json`. Absolute dataset
-paths are generated locally. [The frozen manifest](experiments/camera1/manifest.json)
-contains portable source hashes, image assignments, and annotation provenance.
+Output is `data/datasets/camera-01/frozen-training/`, containing matching
+`images/train`, `images/val`, `labels/train`, `labels/val`, `data.yaml`, and
+`manifest.json`. The YAML uses a locally generated absolute path.
+[The frozen manifest](experiments/camera1/manifest.json) contains portable
+source hashes, image assignments, and annotation provenance.
 
 Identical reruns verify existing images, labels, YAML, and file inventory. A
 changed source, split, corrupt output, or stale file causes an error. Use a fresh

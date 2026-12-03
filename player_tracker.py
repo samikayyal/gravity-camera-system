@@ -1,9 +1,9 @@
-from pathlib import Path
-
 import cv2
 from ultralytics import YOLO
 
-VIDEO_PATH = Path("data/Camera 1.mp4")
+from prepare_dataset import DATA_ROOT
+
+VIDEO_PATH = DATA_ROOT / "recordings" / "camera-01" / "camera_1_3" / "camera_1_3.mp4"
 MODEL_PATH = "yolo26n.pt"
 
 model = YOLO(MODEL_PATH)

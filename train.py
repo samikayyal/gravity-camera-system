@@ -8,12 +8,12 @@ from pathlib import Path
 from ultralytics import YOLO
 
 from experiment import SEED, checked_manifest, device_name, environment, fresh_output
-from prepare_dataset import ROOT, sha256, write_json
+from prepare_dataset import FROZEN_DATASET, ROOT, sha256, write_json
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "data/fine-tuning/data.yaml")
+    parser.add_argument("--data", type=Path, default=FROZEN_DATASET / "data.yaml")
     parser.add_argument("--model", type=Path, default=ROOT / "yolo26n.pt")
     parser.add_argument("--output", type=Path, default=ROOT / "runs/camera1-smoke")
     parser.add_argument("--epochs", type=int, default=3)

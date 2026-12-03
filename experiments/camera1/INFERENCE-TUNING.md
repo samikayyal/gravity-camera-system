@@ -134,13 +134,13 @@ expensive here. No new GPU throughput or end-to-end live-camera FPS was measured
 From the repository root, the CPU recommendation is:
 
 ```powershell
-uv run predict.py --video data/evaluation/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
+uv run predict.py --video data/recordings/camera-01/camera_1_3/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
 ```
 
 For the larger candidate:
 
 ```powershell
-uv run predict.py --video data/evaluation/camera_1_3.mp4 --model runs/camera1-yolo26s-50-20261117T164505Z/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
+uv run predict.py --video data/recordings/camera-01/camera_1_3/camera_1_3.mp4 --model runs/camera1-yolo26s-50-20261117T164505Z/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
 ```
 
 Output receives a unique timestamp under `runs/predict/`. Omit `--no-play` to open

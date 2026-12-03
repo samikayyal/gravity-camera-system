@@ -13,7 +13,11 @@ from prepare_dataset import indexed_members, parse_labels, sha256
 
 
 def import_reviewed(recording: Path, export: Path):
-    frames = {p.name: p for p in (recording / "frames").iterdir() if p.is_file()}
+    frames = {
+        p.name: p
+        for p in (recording / "frames").iterdir()
+        if p.is_file() and p.suffix.lower() != ".zip"
+    }
     if not frames or len({p.stem for p in frames.values()}) != len(frames):
         raise ValueError("Expected a populated frames folder with unique stems")
     digest = sha256(export)

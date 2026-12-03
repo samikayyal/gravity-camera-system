@@ -6,14 +6,20 @@ import pytest
 from prepare_dataset import SOURCES, materialize
 
 
-def fixture_dataset(tmp_path):
+def fixture_dataset(tmp_path, *, recording_layout=True):
     data = tmp_path / "data"
-    (data / "annotations").mkdir(parents=True)
     rows = []
-    for day, (image_zip, _, _, prefix, _) in SOURCES.items():
+    for day, (image_zip, _, video_name, prefix, _) in SOURCES.items():
         filename = prefix + "0000.jpg"
         content = day.encode()
-        with ZipFile(data / "annotations" / image_zip, "w") as archive:
+        if recording_layout:
+            image_dir = (
+                data / "recordings" / "camera-01" / video_name.removesuffix(".mp4") / "frames"
+            )
+        else:
+            image_dir = data / "annotations"
+        image_dir.mkdir(parents=True, exist_ok=True)
+        with ZipFile(image_dir / image_zip, "w") as archive:
             archive.writestr("nested/" + filename, content)
         rows.append(
             {
@@ -30,8 +36,9 @@ def fixture_dataset(tmp_path):
     return manifest, data, output
 
 
-def test_identical_rerun_and_negative_label(tmp_path):
-    manifest, data, output = fixture_dataset(tmp_path)
+@pytest.mark.parametrize("recording_layout", [True, False])
+def test_identical_rerun_and_negative_label(tmp_path, recording_layout):
+    manifest, data, output = fixture_dataset(tmp_path, recording_layout=recording_layout)
     before = {str(p): p.read_bytes() for p in output.rglob("*") if p.is_file()}
     materialize(manifest, data, output)
     assert before == {str(p): p.read_bytes() for p in output.rglob("*") if p.is_file()}

@@ -12,7 +12,7 @@ from ultralytics import YOLO
 from ultralytics.models.yolo.detect import DetectionValidator
 
 from experiment import checked_manifest, device_name, environment, fresh_output
-from prepare_dataset import ROOT, sha256, write_json
+from prepare_dataset import FROZEN_DATASET, ROOT, sha256, write_json
 
 
 class PersonValidator(DetectionValidator):
@@ -86,7 +86,7 @@ def draw_panel(frame, predictions, truth, title):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, default=ROOT / "yolo26n.pt")
-    parser.add_argument("--data", type=Path, default=ROOT / "data/fine-tuning/data.yaml")
+    parser.add_argument("--data", type=Path, default=FROZEN_DATASET / "data.yaml")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--compare", type=Path, help="Baseline evaluation directory")
     parser.add_argument("--device", default="auto")

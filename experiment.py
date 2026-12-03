@@ -8,7 +8,7 @@ from pathlib import Path
 import psutil
 import torch
 
-from prepare_dataset import ROOT, materialize, sha256
+from prepare_dataset import DATA_ROOT, materialize, sha256
 
 SEED = 42
 
@@ -44,7 +44,7 @@ def environment():
 def checked_manifest(data):
     data = Path(data).resolve()
     manifest = json.loads((data.parent / "manifest.json").read_text(encoding="utf-8"))
-    materialize(manifest, ROOT / "data", data.parent)
+    materialize(manifest, DATA_ROOT, data.parent)
     return manifest, sha256(data.parent / "manifest.json")
 
 
