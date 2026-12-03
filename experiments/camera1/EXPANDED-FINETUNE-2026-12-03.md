@@ -1,0 +1,31 @@
+# Camera 1 YOLO26s fine-tune with the November annotations
+
+The new checkpoint improved detection F1 and mean absolute headcount error on each of the three evaluation groups. Use it as the Camera 1 candidate for the next recording. The November holdout comes from the same hour as the added training frames. Recording 3 was used in earlier experiments.
+
+## Training and selection
+
+The [Colab notebook](https://colab.research.google.com/drive/1WkCYE6sxOKSIyP95eMq4C2XJMrtYOrPE) started a new AdamW run from the previous 50-epoch Camera 1 best checkpoint. It completed 50 epochs on a Tesla T4 in 38 minutes 30 seconds of trainer time, with seed 42, input size 640, batch 2, and initial learning rate 0.001. Training used the original 207 training frames plus all 240 reviewed frames from 18:00–18:30 on November 14.
+
+The trainer selected the checkpoint on the original 51 validation frames. The validation sweep selected confidence 0.15 and second-stage NMS IoU 0.30 by F1, then recall, then headcount error. The existing model used its established confidence of 0.25 and second-stage NMS IoU of 0.30. Both used built-in NMS IoU 0.70 and one-to-one matching at IoU 0.50.
+
+## Held-out results
+
+Each pair lists the existing model first and the fine-tuned model second. Headcount error is the mean absolute difference in people per frame.
+
+| Evaluation sample | Missed people | False detections | Detection F1 | Headcount error |
+|---|---:|---:|---:|---:|
+| November 14, 18:30–19:00 (120 frames) | 36 → 28 | 5 → 13 | 80.57% → 81.94% | 0.275 → 0.192 |
+| Recording 3, uniform (60 frames) | 34 → 24 | 20 → 21 | 84.21% → 87.25% | 0.567 → 0.483 |
+| Recording 3, previously reviewed (20 frames) | 14 → 5 | 13 → 6 | 76.11% → 90.43% | 0.650 → 0.250 |
+
+Both models kept all 57 empty November frames clear. The new model produced a false detection on the single empty recording-3 frame.
+
+As a separate check on the weight change, rescoring the new model's saved boxes at the existing model's 0.25 confidence gave F1 of 82.73%, 88.82%, and 92.04% on the three groups respectively. This comparison used the existing operating point after the run. The primary results above use the settings selected before holdout evaluation.
+
+## Artifacts and verification
+
+Run directory under both local `runs/` and the project's `GravityCamera/` Drive folder: `camera1-expanded-finetune-20261203T005836Z`. The selected weights are in `training/weights/best.pt`. The manifest, training curve, operating points, validation results, and both sets of holdout predictions are alongside the checkpoints.
+
+- Starting checkpoint SHA-256 `3f096f98cfe16b0da735544384c7f4d165fe0f217ed2ade2e0c008976b3e493c`.
+- Selected checkpoint SHA-256 `72090771008762e7adbe5d2d5f1c31d5136cd76cc8384bb2baba2a8a5e436344`.
+- The downloaded artifacts matched their Drive copies. Verification checked 50 sequential epochs, an exact manifest match to the training bundle, 200 holdout predictions per detector, and independent recomputation of the reported scores from the saved boxes.
