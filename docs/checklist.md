@@ -1,6 +1,6 @@
 # Camera 1 person detection checklist
 
-**Recommended next step** — Review the crowded frames, label new footage showing the most common failure, then fine-tune once and compare against `data/best.pt`. Keep the current non-maximum suppression (NMS) settings as the baseline.
+**Recommended next step** — Label new footage of people lying or reclining on the beanbags and mats. Include ordinary scenes and empty frames. Fine-tune once and compare against `data/best.pt` with the current non-maximum suppression (NMS) settings as the baseline.
 
 ## Baseline and replay results
 
@@ -17,7 +17,7 @@
 
 ## Recommended next experiment
 
-- [ ] **Review the 20 failure frames**, starting with the nine containing five or six people. Compare the source image, human annotation, and boxes before and after the second NMS pass. For each miss, record whether a matching box had a low score, was suppressed by a neighbor, had poor placement, or was absent even in the relaxed replay. Note visible conditions such as overlap, distance, motion blur, and partial visibility. Reviewers can use the saved per-frame scores to find the images. [Per-frame scores](../runs/camera1-nov26-evaluation-20261204/fine_tuned-frame-scores.json)
+- [x] **Review the 20 failure frames and three correctly detected crowded frames.** Of the 26 misses, 11 lacked a plausible box in the relaxed replay and five had poor placement. Three recovered by lowering confidence alone, three by disabling the second pass alone, and four required both changes. Seven of the eight beanbag misses still lacked a plausible box at confidence 0.03 with the second pass off. [Failure review](../experiments/camera1/NOV26-FAILURE-REVIEW.md)
 - [ ] **Label representative footage from new Camera 1 sessions.** Target the most common confirmed failure while including ordinary scenes, empty frames, and recurring false detections. Apply a consistent rule for people partly outside the frame. The current model trained on 447 frames with 365 person boxes. [Training data](camera-1-model.md)
 - [ ] **Reserve a separate recording for the final comparison.** Split footage by recording so neighboring frames stay together. Label the final recording without model suggestions. The November 26 review started from this model's proposed boxes, which could make omissions easier to overlook.
 - [ ] **Run one targeted fine-tune and compare it with the baseline.** Score both at the current settings to isolate the weight change. If thresholds are retuned, select them on validation footage and freeze them before scoring the reserved recording. Report missed people, false boxes, precision, recall, F1, recall on crowded frames, exact headcount, and mean absolute headcount error. Five November 26 frames had the correct headcount even though a false box offset a missed person.
