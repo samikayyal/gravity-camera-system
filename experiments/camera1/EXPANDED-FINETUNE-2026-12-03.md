@@ -35,6 +35,21 @@ Both models were rescored using their saved predictions and original operating p
 
 Per-frame results and source checksums are in `november-rescore-3dca3adce993.json` in the local run directory.
 
+## November 26 evaluation on a different recording
+
+Camera 1 recorded this session from 19:00 to 19:30 on November 26. Sampling one frame about every 15 seconds yielded 120 frames with 239 reviewed person instances, including 13 empty frames. The fine-tuned model supplied 223 draft boxes for CVAT task 2811403. After review, box geometry or count differed on 67 frames. Three of the 16 frames that began without suggestions gained a person annotation. The footage was held out of training and threshold selection. Starting the review from the fine-tuned model's boxes could favor that model in this comparison.
+
+Both checkpoints used their previously selected operating points and the same IoU 0.50 matching rule.
+
+| Model | Matched | Missed | False detections | Precision | Recall | F1 | Exact headcount | Mean absolute headcount error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Existing | 189 | 50 | 8 | 95.94% | 79.08% | 86.70% | 88/120 | 0.383 |
+| Fine-tuned | 213 | 26 | 10 | 95.52% | 89.12% | 92.21% | 105/120 | 0.167 |
+
+Keep the fine-tuned checkpoint at confidence 0.15 for Camera 1. It matched 24 more people and gave the correct headcount on 17 more frames. Both detectors kept all 13 empty frames clear. The fine-tuned model made at least one detection error on 20 frames, including five where the total count was correct.
+
+The reviewed export is in `data/recordings/camera-01/camera_1_20261126_1900-1930/reviewed/cvat_export.zip` (SHA-256 `0058dd8c337337e5b853618aac3a24c336af1f0aa0945ccc90ad12f7500fde44`). The local evaluation directory `runs/camera1-nov26-evaluation-20261204/` contains both models' predictions, per-frame scores, and a summary with the checkpoint and sampling-manifest hashes.
+
 ## Artifacts and verification
 
 Run directory under both local `runs/` and the project's `GravityCamera/` Drive folder: `camera1-expanded-finetune-20261203T005836Z`. The selected weights are in `training/weights/best.pt`. The manifest, training curve, operating points, validation results, and both sets of holdout predictions are alongside the checkpoints.
