@@ -6,6 +6,7 @@ the model.
 
 ```text
 data/
+├── best.pt                                 Selected Camera 1 person detector
 ├── raw/
 │   └── camera-01/2026-11-14_1800-1900/     Original CCTV segments
 ├── recordings/
@@ -14,7 +15,8 @@ data/
 │   │   ├── camera_1_2/
 │   │   ├── camera_1_3/
 │   │   ├── camera_1_20261114_1800-1830/
-│   │   └── camera_1_20261114_1830-1900/
+│   │   ├── camera_1_20261114_1830-1900/
+│   │   └── camera_1_20261126_1900-1930/
 │   └── camera-03/
 │       └── Camera 3/
 └── datasets/
@@ -101,4 +103,6 @@ Build or update a dataset from the recording sources when annotations change.
 
 The frozen manifest retains the original archive filenames and hashes. Footage,
 frame images, and annotation archives remain local under the Git-ignored
-`data/` directory. Model weights and training runs live outside it.
+`data/` directory. Training runs and their original checkpoints live under
+`runs/`. The selected Camera 1 checkpoint is also available locally as
+`data/best.pt`. [Camera 1 model details and selection rationale](camera-1-model.md)
