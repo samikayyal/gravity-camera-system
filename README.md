@@ -1,12 +1,27 @@
 # Gravity Camera System
 
 Person detection experiments for Gravity trampoline park. The current scope is
-fine-tuning pretrained Ultralytics YOLO26n for Camera 1. Tracking, trampoline
+fine-tuning and evaluating Ultralytics YOLO26 detectors for Camera 1. Tracking, trampoline
 occupancy, utilization analytics, dashboards, live CCTV integration, and other
 camera viewpoints are later work. A detected person is not a unique visitor.
 
 The experiment specification is tracked in [GitHub issue #1](https://github.com/samikayyal/gravity-camera-system/issues/1).
 See [the experiment record](experiments/camera1/REPORT.md) for measured results and limitations.
+
+## Run the current Camera 1 detector
+
+With `data/best.pt`, `predict.py` defaults to 640 × 640 square input, confidence
+0.15, built-in NMS IoU 0.70, and second-pass NMS IoU 0.25.
+[Model details and validation results](docs/camera-1-model.md)
+
+```powershell
+uv run predict.py --video data/recordings/camera-01/camera_1_3/camera_1_3.mp4 --model data/best.pt --seconds 30 --no-play
+```
+
+Output is saved under `runs/predict/`. Omit `--no-play` to open it in VLC.
+
+## Earlier experiments
+
 The [Colab follow-up](experiments/camera1/COLAB.md) was prepared but could not get
 GPU capacity. The subsequent [50-epoch local run](experiments/camera1/LOCAL50.md)
 completed: validation mAP50 reached **88.21%**. At confidence 0.25, it detected
@@ -26,13 +41,11 @@ pass. The CPU candidate is nano `best.pt` at square 640, confidence 0.25, and
 additional NMS IoU 0.30. Small with the same settings performs better on the
 uniform sample but regresses on the reviewed frames and costs more CPU time.
 
-To save a 30-second clip with the recommended nano settings:
+To reproduce the earlier nano clip settings:
 
 ```powershell
 uv run predict.py --video data/recordings/camera-01/camera_1_3/camera_1_3.mp4 --model runs/camera1-local50/training/weights/best.pt --seconds 30 --imgsz 640 --conf 0.25 --nms-iou 0.30 --square --no-play
 ```
-
-Output is saved under `runs/predict/`; omit `--no-play` to open it in VLC.
 
 The [crop and training follow-up](experiments/camera1/CROPS-AND-TRAINING-2026-11-18.md)
 found no detection improvement from the tested overlapping-crop recipe. Colab

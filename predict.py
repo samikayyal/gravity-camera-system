@@ -8,6 +8,8 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+CAMERA1_MODEL = Path(__file__).resolve().parent / "data" / "best.pt"
+
 
 def find_vlc() -> str:
     executable = shutil.which("vlc")
@@ -106,15 +108,31 @@ def main() -> None:
     parser.add_argument("--model", type=Path, required=True, help="Local YOLO model path")
     parser.add_argument("--seconds", type=float, required=True, help="Clip duration in seconds")
     parser.add_argument("--output", type=Path, help="Output .mp4 path (default: runs/predict/)")
-    parser.add_argument("--imgsz", type=int, default=1280, help="Model input size (default: 1280)")
     parser.add_argument(
-        "--conf", type=float, default=0.10, help="Confidence threshold (default: 0.10)"
+        "--imgsz", type=int, help="Input size (default: 640 for data/best.pt, else 1280)"
     )
     parser.add_argument(
-        "--nms-iou", type=float, help="Explicit person-box suppression IoU (default: disabled)"
+        "--conf", type=float, help="Confidence (default: 0.15 for data/best.pt, else 0.10)"
+    )
+    nms = parser.add_mutually_exclusive_group()
+    nms.add_argument(
+        "--nms-iou",
+        type=float,
+        default=argparse.SUPPRESS,
+        help="Second-pass suppression IoU (default: 0.25 for data/best.pt, else disabled)",
+    )
+    nms.add_argument(
+        "--no-second-pass-nms",
+        dest="nms_iou",
+        action="store_const",
+        const=None,
+        default=argparse.SUPPRESS,
+        help="Disable the second NMS pass",
     )
     parser.add_argument(
-        "--square", action="store_true", help="Use square padding, as in evaluation"
+        "--square",
+        action=argparse.BooleanOptionalAction,
+        help="Use square padding (enabled by default for data/best.pt)",
     )
     parser.add_argument(
         "--no-play", action="store_true", help="Save the clip without launching VLC"
@@ -122,17 +140,23 @@ def main() -> None:
     args = parser.parse_args()
     if not math.isfinite(args.seconds) or args.seconds <= 0:
         parser.error("--seconds must be a finite positive number")
-    if args.imgsz <= 0 or args.imgsz % 32:
-        parser.error("--imgsz must be a positive multiple of 32")
-    if not math.isfinite(args.conf) or not 0 <= args.conf <= 1:
-        parser.error("--conf must be finite and between 0 and 1")
-    if args.nms_iou is not None and (not math.isfinite(args.nms_iou) or not 0 <= args.nms_iou <= 1):
-        parser.error("--nms-iou must be finite and between 0 and 1")
     for name in ("video", "model"):
         path = getattr(args, name).expanduser().resolve()
         if not path.is_file():
             parser.error(f"--{name} file does not exist: {path}")
         setattr(args, name, path)
+
+    camera1 = args.model == CAMERA1_MODEL.resolve()
+    imgsz = args.imgsz if args.imgsz is not None else (640 if camera1 else 1280)
+    confidence = args.conf if args.conf is not None else (0.15 if camera1 else 0.10)
+    nms_iou = getattr(args, "nms_iou", 0.25 if camera1 else None)
+    square = args.square if args.square is not None else camera1
+    if imgsz <= 0 or imgsz % 32:
+        parser.error("--imgsz must be a positive multiple of 32")
+    if not math.isfinite(confidence) or not 0 <= confidence <= 1:
+        parser.error("--conf must be finite and between 0 and 1")
+    if nms_iou is not None and (not math.isfinite(nms_iou) or not 0 <= nms_iou <= 1):
+        parser.error("--nms-iou must be finite and between 0 and 1")
     output = args.output or (
         Path("runs/predict") / f"{args.video.stem}_{datetime.now():%Y%m%d_%H%M%S_%f}.mp4"
     )
@@ -148,10 +172,10 @@ def main() -> None:
             args.model,
             args.seconds,
             output,
-            imgsz=args.imgsz,
-            confidence=args.conf,
-            nms_iou=args.nms_iou,
-            square=args.square,
+            imgsz=imgsz,
+            confidence=confidence,
+            nms_iou=nms_iou,
+            square=square,
         )
         if vlc:
             subprocess.Popen([vlc, str(output)])
