@@ -16,7 +16,9 @@ data/
 │   │   ├── camera_1_3/
 │   │   ├── camera_1_20261114_1800-1830/
 │   │   ├── camera_1_20261114_1830-1900/
-│   │   └── camera_1_20261126_1900-1930/
+│   │   ├── camera_1_20261126_1900-1930/
+│   │   ├── camera_1_20261203_1905-1925/
+│   │   └── camera_1_20261203_1925-2010/
 │   └── camera-03/
 │       └── Camera 3/
 └── datasets/
@@ -61,6 +63,12 @@ source hashes and frame indices where available. Historical manifests can
 still name their original paths. Recording 3 also has an `annotation-guide.md`
 with its CVAT task instructions. Camera 3 currently has a recording video and
 no annotation bundle.
+
+The December 3 Camera 1 folders contain adjacent windows from one session. The
+first has 80 reviewed frames and the second has 180. Both were sampled every
+15 seconds. Their manifests point to the original MP4 segments under `raw/`.
+Each window has a frame ZIP, a draft annotation ZIP under `model_suggestions/`,
+and the completed CVAT export and YOLO labels under `reviewed/`.
 
 ## Inside a dataset
 

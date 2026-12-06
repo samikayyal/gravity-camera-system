@@ -1,0 +1,9 @@
+{
+  "epochs": 50,
+  "training_frames": 707,
+  "validation_frames": 51,
+  "best_sha256": "ff8de6ebb3afa4c67da232325e87bb0fde327b5ab1b6b4252a2d4d114aa0bf66",
+  "last_sha256": "10548cf74f3b12e2973c2704d6658b6186ee875a59f9aeb1593fc43cd1a698a6",
+  "starting_sha256": "72090771008762e7adbe5d2d5f1c31d5136cd76cc8384bb2baba2a8a5e436344",
+  "manifest_sha256": "604d36a8f8a1c72a42d358c27d55d27caf855df8fe762718a32acb2623a43fa1"
+}

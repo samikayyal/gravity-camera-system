@@ -1,0 +1,161 @@
+{
+  "training": {
+    "epochs": 50,
+    "peak_mAP50-95_epoch": 31,
+    "peak_validation_mAP50-95": 0.54295
+  },
+  "november_26_diagnostic_comparison": {
+    "baseline": {
+      "tp": 213,
+      "fn": 26,
+      "fp": 10,
+      "precision": 0.9551569506726457,
+      "recall": 0.891213389121339,
+      "f1": 0.922077922077922,
+      "exact_counts": 105,
+      "headcount_mae": 0.16666666666666666,
+      "crowded_recall": 0.7446808510638298,
+      "empty_frames_with_fp": 0,
+      "beanbag_misses_from_original_review": {
+        "appearances": 8,
+        "matched": 0,
+        "per_annotation": [
+          {
+            "frame": "072",
+            "annotation": 1,
+            "matched": false
+          },
+          {
+            "frame": "098",
+            "annotation": 2,
+            "matched": false
+          },
+          {
+            "frame": "098",
+            "annotation": 4,
+            "matched": false
+          },
+          {
+            "frame": "099",
+            "annotation": 1,
+            "matched": false
+          },
+          {
+            "frame": "099",
+            "annotation": 2,
+            "matched": false
+          },
+          {
+            "frame": "100",
+            "annotation": 4,
+            "matched": false
+          },
+          {
+            "frame": "100",
+            "annotation": 5,
+            "matched": false
+          },
+          {
+            "frame": "101",
+            "annotation": 5,
+            "matched": false
+          }
+        ]
+      },
+      "mat_misses_from_original_review": {
+        "appearances": 2,
+        "matched": 0,
+        "per_annotation": [
+          {
+            "frame": "066",
+            "annotation": 2,
+            "matched": false
+          },
+          {
+            "frame": "067",
+            "annotation": 1,
+            "matched": false
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "tp": 209,
+      "fn": 30,
+      "fp": 18,
+      "precision": 0.920704845814978,
+      "recall": 0.8744769874476988,
+      "f1": 0.8969957081545065,
+      "exact_counts": 105,
+      "headcount_mae": 0.15,
+      "crowded_recall": 0.7872340425531915,
+      "empty_frames_with_fp": 0,
+      "beanbag_misses_from_original_review": {
+        "appearances": 8,
+        "matched": 0,
+        "per_annotation": [
+          {
+            "frame": "072",
+            "annotation": 1,
+            "matched": false
+          },
+          {
+            "frame": "098",
+            "annotation": 2,
+            "matched": false
+          },
+          {
+            "frame": "098",
+            "annotation": 4,
+            "matched": false
+          },
+          {
+            "frame": "099",
+            "annotation": 1,
+            "matched": false
+          },
+          {
+            "frame": "099",
+            "annotation": 2,
+            "matched": false
+          },
+          {
+            "frame": "100",
+            "annotation": 4,
+            "matched": false
+          },
+          {
+            "frame": "100",
+            "annotation": 5,
+            "matched": false
+          },
+          {
+            "frame": "101",
+            "annotation": 5,
+            "matched": false
+          }
+        ]
+      },
+      "mat_misses_from_original_review": {
+        "appearances": 2,
+        "matched": 0,
+        "per_annotation": [
+          {
+            "frame": "066",
+            "annotation": 2,
+            "matched": false
+          },
+          {
+            "frame": "067",
+            "annotation": 1,
+            "matched": false
+          }
+        ]
+      }
+    }
+  },
+  "confidence": 0.15,
+  "upstream_nms_iou": 0.7,
+  "second_nms_iou": 0.3,
+  "match_iou": 0.5
+}

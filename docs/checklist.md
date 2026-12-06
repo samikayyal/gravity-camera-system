@@ -1,6 +1,6 @@
 # Camera 1 person detection checklist
 
-**Recommended next step** — Label new footage of people lying or reclining on the beanbags and mats. Include ordinary scenes and empty frames. Fine-tune once and compare against `data/best.pt` with the current non-maximum suppression (NMS) settings as the baseline.
+**Recommended next step** — Pick distinct December 3 frames showing people lying or reclining on the beanbags and mats, then sample those frames two to three times as often in one new fine-tune. Use `data/best.pt` with the current non-maximum suppression (NMS) settings as the baseline. [December 3 retraining results](../experiments/camera1/DEC03-RETRAIN-2026-12-06.md)
 
 ## Baseline and replay results
 
@@ -18,9 +18,11 @@
 ## Recommended next experiment
 
 - [x] **Review the 20 failure frames and three correctly detected crowded frames.** Of the 26 misses, 11 lacked a plausible box in the relaxed replay and five had poor placement. Three recovered by lowering confidence alone, three by disabling the second pass alone, and four required both changes. Seven of the eight beanbag misses still lacked a plausible box at confidence 0.03 with the second pass off. [Failure review](../experiments/camera1/NOV26-FAILURE-REVIEW.md)
-- [ ] **Label representative footage from new Camera 1 sessions.** Target the most common confirmed failure while including ordinary scenes, empty frames, and recurring false detections. Apply a consistent rule for people partly outside the frame. The current model trained on 447 frames with 365 person boxes. [Training data](camera-1-model.md)
+- [x] **Label and import the December 3 footage.** The two windows from one session contributed 260 reviewed frames with 275 person boxes, including 134 empty frames. [Data folders](data-layout.md#inside-a-recording)
+- [x] **Fine-tune once with the December 3 frames at normal frequency.** The candidate increased misses from 26 to 30 and false boxes from 10 to 18 on November 26. It recovered none of the ten known beanbag and mat misses. Keep `data/best.pt` as the reference. [December 3 retraining results](../experiments/camera1/DEC03-RETRAIN-2026-12-06.md)
+- [ ] **Select and oversample confirmed reclining examples.** Review the December 3 labels, choose distinct poses, locations, and degrees of occlusion, and keep a few useful frames per episode. Record the selected filenames and give their image-and-label pairs two to three times the normal sampling frequency. Include the existing general training frames in the run.
 - [ ] **Reserve a separate recording for the final comparison.** Split footage by recording so neighboring frames stay together. Label the final recording without model suggestions. The November 26 review started from this model's proposed boxes, which could make omissions easier to overlook.
-- [ ] **Run one targeted fine-tune and compare it with the baseline.** Score both at the current settings to isolate the weight change. If thresholds are retuned, select them on validation footage and freeze them before scoring the reserved recording. Report missed people, false boxes, precision, recall, F1, recall on crowded frames, exact headcount, and mean absolute headcount error. Five November 26 frames had the correct headcount even though a false box offset a missed person.
+- [ ] **Run one oversampled fine-tune from `data/best.pt` and compare it with both existing checkpoints.** Use the current settings and keep the training budget comparable to the normal-frequency run. Replay the ten known misses on November 26 as a diagnostic. On the separate recording, report recall for reclining people, overall missed people and false boxes, precision, recall, F1, crowded recall, exact headcount, and mean absolute headcount error. Choose thresholds on validation footage if later tuning is needed.
 
 ## Other experiments, in priority order
 
