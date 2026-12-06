@@ -49,10 +49,23 @@ The highest-F1 setting, 0.15/0.25, improved both error counts on `camera_1_2_021
 ## Other experiments, in priority order
 
 - [x] **Tune confidence and hard NMS for `data/best.pt`.** The 49-setting sweep compared both settings on the original validation frames. [Validation threshold sweep](#validation-threshold-sweep)
-- [ ] **Try Soft-NMS if the review confirms neighbor suppression.** Replace the second hard pass with a score penalty for overlapping boxes. Check whether it preserves two people standing together and how many duplicate boxes it retains around a single person.
+- [x] **Try Soft-NMS for overlapping people.** Linear Soft-NMS recovered three people on November 26 and added four false boxes. Gaussian Soft-NMS removed one false box with the same miss count. Keep the current hard NMS settings. [Soft-NMS replay](#soft-nms-replay)
 - [ ] **Test higher-resolution training or a targeted crop if distant people dominate misses.** A crop of the far part of the scene gives each person more input pixels. Retain a full-frame pass for nearby people. Earlier trials on the previous checkpoint favored 640 over 960 and 1280 at inference, and a four-crop pass recovered no net matches on Recording 3. [Resolution trials](../experiments/camera1/INFERENCE-TUNING.md) · [Crop trials](../experiments/camera1/CROPS-AND-TRAINING-2026-11-18.md)
 - [ ] **Adjust training to the observed failure.** Try realistic occlusion, blur, exposure, scale changes, or more frequent sampling of difficult scenes. Evaluate learning rate and training duration separately where practical. An earlier longer schedule reduced uniform-sample recall on Recording 3 despite improving validation. [Training comparison](../experiments/camera1/TRAINING-COMPARISON-RESULTS.md)
 - [ ] **Test tracking if the goal is steadier video counts.** ByteTrack can associate a weaker detection with a person visible in previous frames. Use continuous clips with crossings, entrances, and exits. Measure both brief dropouts and how long tracks persist after people leave.
 - [ ] **Compare a larger detector or different architecture.** Use the same footage and splits. If small people dominate the misses, include a model that preserves finer spatial detail. Report recall, false boxes, and processing speed on the intended hardware.
 - [ ] **Test multiple predictions or a second-stage verifier if latency permits.** Test-time augmentation combines predictions from transformed frames. An ensemble combines models, and weighted box fusion averages corresponding box coordinates. A verifier instead checks weak candidate boxes before accepting them. The relaxed replay recovered ten matches and added 39 false boxes, which provides a concrete test case for a verifier.
 - [ ] **Address repeatable camera-specific failures.** If people are blurred or too dark, test focus, exposure, shutter speed, bitrate, or camera angle against the same type of scene. If false boxes recur in a fixed area that people cannot occupy, test a region mask and verify that it preserves detections along its boundary.
+
+### Soft-NMS replay
+
+Six linear overlap thresholds and seven Gaussian sigma values were scored on the original 51 validation frames. The comparison kept `data/best.pt`, 640 × 640 input, built-in NMS IoU 0.70, and confidence 0.15 before and after the second pass. The best-F1 linear setting (IoU 0.25) had 12 misses and 21 false boxes on validation. Gaussian sigma 0.10, selected with the hard baseline's cap of 19 false boxes, had 13 misses and 19 false boxes. The current hard baseline had 12 misses and 19 false boxes.
+
+| Second pass | Missed people | False boxes | Misses on frames with 5–6 people | Exact headcounts |
+|---|---:|---:|---:|---:|
+| Hard NMS, IoU 0.25 | 26 | 9 | 12 | 106/120 |
+| Linear Soft-NMS, IoU 0.25 | 23 | 13 | 10 | 103/120 |
+| Gaussian Soft-NMS, sigma 0.10 | 26 | 8 | 12 | 107/120 |
+| Off | 23 | 29 | 10 | 95/120 |
+
+Linear Soft-NMS recovered one person each in frames 015, 098, and 102. One of the four extra false boxes overlapped an already matched annotation at IoU 0.50 or greater. Gaussian Soft-NMS removed one false box in frame 056. The historical hard NMS replay at IoU 0.30 reproduced the saved results on all 120 frames. The November 26 results are diagnostic because annotation review began with baseline model suggestions. [Full replay results](../experiments/camera1/results-soft-nms-20261206/summary.json)

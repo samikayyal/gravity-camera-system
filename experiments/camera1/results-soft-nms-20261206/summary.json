@@ -1,0 +1,824 @@
+{
+  "model": "data/best.pt",
+  "model_sha256": "72090771008762e7adbe5d2d5f1c31d5136cd76cc8384bb2baba2a8a5e436344",
+  "torch": "2.15.0+cpu",
+  "ultralytics": "8.4.204",
+  "inference": {
+    "imgsz": 640,
+    "iou": 0.7,
+    "classes": [
+      0
+    ],
+    "rect": false,
+    "device": "cpu",
+    "verbose": false
+  },
+  "minimum_score": 0.15,
+  "match_iou": 0.5,
+  "soft_score_decay": {
+    "linear": "Multiply by 1 - IoU above the variant's IoU threshold.",
+    "gaussian": "Multiply by exp(-IoU^2 / sigma)."
+  },
+  "crowded_people_threshold": 5,
+  "variant_parameters": {
+    "hard_0.25": [
+      "hard",
+      0.25
+    ],
+    "hard_0.30": [
+      "hard",
+      0.3
+    ],
+    "off": [
+      "hard",
+      null
+    ],
+    "linear_0.20": [
+      "linear",
+      0.2
+    ],
+    "linear_0.25": [
+      "linear",
+      0.25
+    ],
+    "linear_0.30": [
+      "linear",
+      0.3
+    ],
+    "linear_0.35": [
+      "linear",
+      0.35
+    ],
+    "linear_0.40": [
+      "linear",
+      0.4
+    ],
+    "linear_0.50": [
+      "linear",
+      0.5
+    ],
+    "gaussian_0.10": [
+      "gaussian",
+      0.1
+    ],
+    "gaussian_0.15": [
+      "gaussian",
+      0.15
+    ],
+    "gaussian_0.20": [
+      "gaussian",
+      0.2
+    ],
+    "gaussian_0.25": [
+      "gaussian",
+      0.25
+    ],
+    "gaussian_0.30": [
+      "gaussian",
+      0.3
+    ],
+    "gaussian_0.40": [
+      "gaussian",
+      0.4
+    ],
+    "gaussian_0.50": [
+      "gaussian",
+      0.5
+    ]
+  },
+  "selection_rule": "Per family, minimize misses and then false boxes with false boxes capped at the hard baseline. If no variant qualifies, maximize F1, then minimize misses. Break ties by variant name.",
+  "validation": {
+    "frames": 51,
+    "annotations": 141,
+    "manifest_sha256": "2a6eecea30ef79a11799d1cc71e6c9efea9e27462eb8fb0d80169f40762bc6ec",
+    "trials": {
+      "hard_0.25": {
+        "tp": 129,
+        "fn": 12,
+        "fp": 19,
+        "f1": 0.8927335640138409,
+        "recall": 0.9148936170212766,
+        "precision": 0.8716216216216216,
+        "exact_headcounts": 34,
+        "count_mae": 0.37254901960784315,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 58,
+          "fn": 9,
+          "fp": 6
+        }
+      },
+      "hard_0.30": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 20,
+        "f1": 0.8858131487889274,
+        "recall": 0.9078014184397163,
+        "precision": 0.8648648648648649,
+        "exact_headcounts": 34,
+        "count_mae": 0.37254901960784315,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 7
+        }
+      },
+      "off": {
+        "tp": 130,
+        "fn": 11,
+        "fp": 40,
+        "f1": 0.8360128617363344,
+        "recall": 0.9219858156028369,
+        "precision": 0.7647058823529411,
+        "exact_headcounts": 30,
+        "count_mae": 0.6078431372549019,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 58,
+          "fn": 9,
+          "fp": 20
+        }
+      },
+      "linear_0.20": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 21,
+        "f1": 0.8827586206896552,
+        "recall": 0.9078014184397163,
+        "precision": 0.8590604026845637,
+        "exact_headcounts": 32,
+        "count_mae": 0.43137254901960786,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 6
+        }
+      },
+      "linear_0.25": {
+        "tp": 129,
+        "fn": 12,
+        "fp": 21,
+        "f1": 0.8865979381443299,
+        "recall": 0.9148936170212766,
+        "precision": 0.86,
+        "exact_headcounts": 33,
+        "count_mae": 0.4117647058823529,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 58,
+          "fn": 9,
+          "fp": 6
+        }
+      },
+      "linear_0.30": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 22,
+        "f1": 0.8797250859106529,
+        "recall": 0.9078014184397163,
+        "precision": 0.8533333333333334,
+        "exact_headcounts": 33,
+        "count_mae": 0.4117647058823529,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 7
+        }
+      },
+      "linear_0.35": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 22,
+        "f1": 0.8797250859106529,
+        "recall": 0.9078014184397163,
+        "precision": 0.8533333333333334,
+        "exact_headcounts": 33,
+        "count_mae": 0.4117647058823529,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 7
+        }
+      },
+      "linear_0.40": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 23,
+        "f1": 0.8767123287671232,
+        "recall": 0.9078014184397163,
+        "precision": 0.847682119205298,
+        "exact_headcounts": 32,
+        "count_mae": 0.43137254901960786,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 8
+        }
+      },
+      "linear_0.50": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 24,
+        "f1": 0.8737201365187713,
+        "recall": 0.9078014184397163,
+        "precision": 0.8421052631578947,
+        "exact_headcounts": 32,
+        "count_mae": 0.45098039215686275,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 8
+        }
+      },
+      "gaussian_0.10": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 19,
+        "f1": 0.8888888888888888,
+        "recall": 0.9078014184397163,
+        "precision": 0.8707482993197279,
+        "exact_headcounts": 33,
+        "count_mae": 0.39215686274509803,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 6
+        }
+      },
+      "gaussian_0.15": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 19,
+        "f1": 0.8888888888888888,
+        "recall": 0.9078014184397163,
+        "precision": 0.8707482993197279,
+        "exact_headcounts": 33,
+        "count_mae": 0.39215686274509803,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 6
+        }
+      },
+      "gaussian_0.20": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 19,
+        "f1": 0.8888888888888888,
+        "recall": 0.9078014184397163,
+        "precision": 0.8707482993197279,
+        "exact_headcounts": 33,
+        "count_mae": 0.39215686274509803,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 6
+        }
+      },
+      "gaussian_0.25": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 20,
+        "f1": 0.8858131487889274,
+        "recall": 0.9078014184397163,
+        "precision": 0.8648648648648649,
+        "exact_headcounts": 32,
+        "count_mae": 0.4117647058823529,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 6
+        }
+      },
+      "gaussian_0.30": {
+        "tp": 128,
+        "fn": 13,
+        "fp": 20,
+        "f1": 0.8858131487889274,
+        "recall": 0.9078014184397163,
+        "precision": 0.8648648648648649,
+        "exact_headcounts": 32,
+        "count_mae": 0.4117647058823529,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 57,
+          "fn": 10,
+          "fp": 6
+        }
+      },
+      "gaussian_0.40": {
+        "tp": 129,
+        "fn": 12,
+        "fp": 22,
+        "f1": 0.8835616438356164,
+        "recall": 0.9148936170212766,
+        "precision": 0.8543046357615894,
+        "exact_headcounts": 32,
+        "count_mae": 0.43137254901960786,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 58,
+          "fn": 9,
+          "fp": 7
+        }
+      },
+      "gaussian_0.50": {
+        "tp": 129,
+        "fn": 12,
+        "fp": 25,
+        "f1": 0.8745762711864407,
+        "recall": 0.9148936170212766,
+        "precision": 0.8376623376623377,
+        "exact_headcounts": 35,
+        "count_mae": 0.37254901960784315,
+        "crowded": {
+          "frames": 12,
+          "people": 67,
+          "tp": 58,
+          "fn": 9,
+          "fp": 10
+        }
+      }
+    },
+    "selected": {
+      "linear": "linear_0.25",
+      "gaussian": "gaussian_0.10"
+    }
+  },
+  "november_26": {
+    "frames": 120,
+    "annotations": 239,
+    "historical_frame_diffs": 0,
+    "unmatched_boxes_at_iou_050_with_an_already_matched_label": {
+      "hard_0.25": 0,
+      "linear_0.25": 1,
+      "gaussian_0.10": 0
+    },
+    "review_sha256": "0058dd8c337337e5b853618aac3a24c336af1f0aa0945ccc90ad12f7500fde44",
+    "manifest_sha256": "61435d6e4a806a63169ba515bc360aa1cf5e59cfe77868414a6b609d7caa2ba3",
+    "trials": {
+      "hard_0.25": {
+        "tp": 213,
+        "fn": 26,
+        "fp": 9,
+        "f1": 0.9240780911062907,
+        "recall": 0.891213389121339,
+        "precision": 0.9594594594594594,
+        "exact_headcounts": 106,
+        "count_mae": 0.15833333333333333,
+        "crowded": {
+          "frames": 9,
+          "people": 47,
+          "tp": 35,
+          "fn": 12,
+          "fp": 5
+        }
+      },
+      "hard_0.30": {
+        "tp": 213,
+        "fn": 26,
+        "fp": 10,
+        "f1": 0.922077922077922,
+        "recall": 0.891213389121339,
+        "precision": 0.9551569506726457,
+        "exact_headcounts": 105,
+        "count_mae": 0.16666666666666666,
+        "crowded": {
+          "frames": 9,
+          "people": 47,
+          "tp": 35,
+          "fn": 12,
+          "fp": 5
+        }
+      },
+      "off": {
+        "tp": 216,
+        "fn": 23,
+        "fp": 29,
+        "f1": 0.8925619834710744,
+        "recall": 0.9037656903765691,
+        "precision": 0.8816326530612245,
+        "exact_headcounts": 95,
+        "count_mae": 0.26666666666666666,
+        "crowded": {
+          "frames": 9,
+          "people": 47,
+          "tp": 37,
+          "fn": 10,
+          "fp": 9
+        }
+      },
+      "linear_0.25": {
+        "tp": 216,
+        "fn": 23,
+        "fp": 13,
+        "f1": 0.9230769230769231,
+        "recall": 0.9037656903765691,
+        "precision": 0.9432314410480349,
+        "exact_headcounts": 103,
+        "count_mae": 0.16666666666666666,
+        "crowded": {
+          "frames": 9,
+          "people": 47,
+          "tp": 37,
+          "fn": 10,
+          "fp": 5
+        }
+      },
+      "gaussian_0.10": {
+        "tp": 213,
+        "fn": 26,
+        "fp": 8,
+        "f1": 0.9260869565217391,
+        "recall": 0.891213389121339,
+        "precision": 0.9638009049773756,
+        "exact_headcounts": 107,
+        "count_mae": 0.15,
+        "crowded": {
+          "frames": 9,
+          "people": 47,
+          "tp": 35,
+          "fn": 12,
+          "fp": 5
+        }
+      }
+    },
+    "changes_vs_hard_025": {
+      "hard_0.30": [
+        {
+          "frame": "cam1_20261126_evaluation_098_f36583.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_116_f43337.jpg",
+          "people": 2,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        }
+      ],
+      "off": [
+        {
+          "frame": "cam1_20261126_evaluation_015_f05441.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 1,
+            "fn": -1,
+            "fp": 0
+          },
+          "gained_people": [
+            1
+          ],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_018_f06566.jpg",
+          "people": 2,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_028_f10318.jpg",
+          "people": 2,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_045_f16697.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_056_f20824.jpg",
+          "people": 4,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_057_f21199.jpg",
+          "people": 4,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_071_f26452.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_072_f26827.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_074_f27578.jpg",
+          "people": 2,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_096_f35832.jpg",
+          "people": 1,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_097_f36208.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 2
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_098_f36583.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 1,
+            "fn": -1,
+            "fp": 0
+          },
+          "gained_people": [
+            3
+          ],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_100_f37333.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_102_f38084.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 1,
+            "fn": -1,
+            "fp": 1
+          },
+          "gained_people": [
+            3
+          ],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_104_f38834.jpg",
+          "people": 4,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_105_f39209.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_106_f39584.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 2
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_113_f42211.jpg",
+          "people": 4,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_116_f43337.jpg",
+          "people": 2,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 2
+          },
+          "gained_people": [],
+          "lost_people": []
+        }
+      ],
+      "linear_0.25": [
+        {
+          "frame": "cam1_20261126_evaluation_015_f05441.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 1,
+            "fn": -1,
+            "fp": 0
+          },
+          "gained_people": [
+            1
+          ],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_045_f16697.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_057_f21199.jpg",
+          "people": 4,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_072_f26827.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_097_f36208.jpg",
+          "people": 3,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_098_f36583.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 1,
+            "fn": -1,
+            "fp": 0
+          },
+          "gained_people": [
+            3
+          ],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_102_f38084.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 1,
+            "fn": -1,
+            "fp": 0
+          },
+          "gained_people": [
+            3
+          ],
+          "lost_people": []
+        }
+      ],
+      "gaussian_0.10": [
+        {
+          "frame": "cam1_20261126_evaluation_056_f20824.jpg",
+          "people": 4,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": -1
+          },
+          "gained_people": [],
+          "lost_people": []
+        },
+        {
+          "frame": "cam1_20261126_evaluation_098_f36583.jpg",
+          "people": 5,
+          "delta": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0
+          },
+          "gained_people": [],
+          "lost_people": []
+        }
+      ]
+    }
+  }
+}
