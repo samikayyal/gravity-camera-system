@@ -2,6 +2,12 @@
 
 **Current settings.** Use `data/best.pt` at confidence 0.15 and second-pass NMS IoU 0.25. `predict.py` applies these settings automatically for this checkpoint, with 640 × 640 input and built-in NMS IoU 0.70. [Model details](camera-1-model.md) · [Validation threshold sweep](#validation-threshold-sweep)
 
+## Standard Camera 1 video evaluation
+
+Always include the same **three-minute Camera 1 clip** in video evaluations of detection, tracking, and headcount. Use November 26, 2026, 19:24–19:27, zero-based frames 36,000 through 40,499 of the 19:00–19:30 recording, at native 25 fps. Start trackers fresh at frame 36,000 and keep them running through the last frame. Use this repeatable check alongside the broader evaluation sets. [Play the local source clip](../data/recordings/camera-01/camera_1_20261126_1900-1930/evaluation-clips/camera1-nov26-1924-1927.mp4)
+
+Score headcount at the 12 reviewed frames and watch the continuous footage for missing players during jumps, after beanbag landings, while lying still, at crowd overlaps, and on the zipline. Record a timestamp for each dropout and compare the detector box with the active track for that person. ID swaps are acceptable. [Original ByteTrack experiment and three-minute follow-up](../experiments/camera1/BYTETRACK-2026-12-07.md)
+
 ## Baseline and replay results
 
 - [x] Verify the Camera 1 YOLO26s checkpoint and original baseline settings. Reproduce the historical operating point with `--model data/best.pt --nms-iou 0.30` alongside `--video` and `--seconds`. [Prediction script](../predict.py)
