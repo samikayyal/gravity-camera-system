@@ -1,7 +1,7 @@
 # Gravity Camera System
 
 Person detection experiments for Gravity trampoline park. The current scope is
-fine-tuning and evaluating Ultralytics YOLO26 detectors for Camera 1. Tracking, trampoline
+fine-tuning and evaluating Ultralytics YOLO26 detectors and testing tracked headcounts for Camera 1. Trampoline
 occupancy, utilization analytics, dashboards, live CCTV integration, and other
 camera viewpoints are later work. A detected person is not a unique visitor.
 
@@ -19,6 +19,13 @@ uv run predict.py --video data/recordings/camera-01/camera_1_3/camera_1_3.mp4 --
 ```
 
 Output is saved under `runs/predict/`. Omit `--no-play` to open it in VLC.
+
+## View the tracked headcount
+
+`uv run player_tracker.py` opens Camera 1 Recording 3. Pass `--video <path>` to review another
+clip. Press **Q** to quit or **S** to save the original frame. The viewer uses `data/best.pt`
+and ByteTrack with score fusion off. Each green box is an active track in the current frame.
+The **Players** count is the number of those boxes.
 
 ## Earlier experiments
 
@@ -72,7 +79,7 @@ through `uv run`.
 
 ## Private source files
 
-See the [data folder layout](docs/data-layout.md) for the directory tree, the
+See [data information](docs/data-info.md) for the directory tree, the
 source files needed for the frozen experiment, and where to find recordings,
 CVAT exports, and YOLO datasets. Keep the local pretrained weights at
 `yolo26n.pt` in the repository root. The experiment scripts require that file

@@ -48,6 +48,46 @@ During a local replay of 1:57–2:11, the count dropped at 2:08.36 while the jum
 
 With the current thresholds, detections scoring from 0.15 to just under 0.20 enter the first association but cannot match an existing track there, even at perfect overlap. Weaker detections above 0.05 and below 0.15 enter the second association and can match an active track on overlap alone. To isolate the effect on headcount, a future replay can change only `fuse_score` to `False` and score the same 12 frames and dropout events.
 
+### Two-frame headcount hold with fusion off
+
+Keep zero hold as the tracking baseline. In the standard three-minute replay, retaining a missing ID for two frames reduced brief dips by 30% and introduced one extra error at the 12 reviewed timestamps.
+
+| Measure | Detector | Fusion off, zero hold | Fusion off, two-frame hold |
+|---|---:|---:|---:|
+| Exact reviewed counts | 8/12 | 7/12 | 6/12 |
+| Mean absolute error in people | 0.58 | 0.75 | 0.83 |
+| Brief count dips (up to five frames) | 355 | 179 | 125 |
+| Count changes | 1,137 | 694 | 567 |
+
+One fresh ByteTrack instance processed all 4,500 frames using the settings above with score fusion disabled. Both counters read the same active tracks. The two-frame counter counted each distinct ID seen in the current or previous two frames exactly once. Its decision used only observations available at that frame. The zero-hold counts matched the downloaded fusion-off Colab overlay on every frame, and the detector counts matched the earlier replay on every frame.
+
+The hold changed 721 frames, adding 796 person-frames. It fully bridged 84 one-frame and 46 two-frame gaps between observations of the same ID. These totals describe tracker behavior. Occupancy accuracy was scored at the 12 reviewed timestamps, with additional visual checks around individual losses and exits.
+
+- At 2:08.28–2:08.40 the same rear person alternated between IDs 226 and 230. The two-frame hold counted both IDs for four frames, including the reviewed frame at 2:08.36. Then it correctly held ID 226 through the two missing frames at 2:08.44 and 2:08.48. Across this event, zero hold undercounted by one for 0.08 seconds and the hold overcounted by one for 0.16 seconds.
+- At 2:38.40 both counters showed four against three reviewed people. The extra active box was ID 262 at the rear platform. The zipline rider had a separate track. When ID 262 dropped out, the hold prolonged the overcount at 2:38.56 and 2:38.60.
+- At the bottom-edge exit around 0:11.52, the held player remained partly visible for both extra frames. At 0:46.36–0:46.40 the hold retained a duplicate box on the foreground player who already had an active track. At 1:00.32 the hold briefly retained a visible person reclining on the beanbags, then expired while they remained visible.
+
+For another short-gap experiment, use the rear-person ID switch and the two-person overlap at 1:45.00 as paired checks. A rule that suppresses a held duplicate should also preserve the count when two distinct people overlap.
+
+[Watch the comparison (green active, amber held)](../../runs/camera1-short-gap-2f/comparison.mp4) · [Frame counts and IDs](../../runs/camera1-short-gap-2f/counts.csv) · [Summary](../../runs/camera1-short-gap-2f/summary.json)
+
+### Conditional grace experiment (removed December 8)
+
+The current viewer counts active tracks in each frame with score fusion off and zero hold.
+The experimental viewer retained missing tracks for two frames. A newly appearing ID could
+replace one held ID at 0.30 IoU or higher. It paired replacements by highest overlap first
+and excluded neighbors that kept their IDs.
+
+Replaying all 4,500 saved detector outputs through a fresh tracker reproduced the active
+tracks. The displayed count matched the zero-hold count at all 12 reviewed timestamps
+(7 exact, mean absolute error 0.75). Brief dips fell from 179 to 115 and count changes
+from 694 to 534. The count stayed at four through the crossing at 1:45.00 and at three
+through both the ID switch and the dropout at 2:08.28–2:08.52. At 2:38.56–2:38.60
+the grace period still extended a false rear-platform track by two frames. The overlap
+threshold was chosen using this clip. Performance on another recording remains unverified.
+
+[Watch the displayed count](../../runs/camera1-displayed-grace/preview.mp4) · [Per-frame counts](../../runs/camera1-displayed-grace/counts.csv)
+
 ### Original two-minute run
 
 The [Colab notebook](https://colab.research.google.com/drive/1922S2VYf8p9y_7IFE6qZXL5Ykauxq8e9) runs the two-minute comparison. The input bundle and one-off scripts are stored locally under `.scratch/bytetrack-nov26-1924/`. The downloaded outputs are under `runs/camera1-bytetrack-nov26-1924-colab/`: `comparison.mp4` shows the detector on the left and ByteTrack on the right, `counts.csv` contains one row per frame, and `summary.json` records metrics and runtime versions. The exported H.264 video decoded to exactly 3,000 frames and 120 seconds.

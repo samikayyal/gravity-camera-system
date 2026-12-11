@@ -14,6 +14,11 @@ review images under `.scratch/`. This directory is local and ignored by Git.
 Keep maintained program code, tests, configuration, and durable documentation
 in their normal project locations; keep training outputs and checkpoints in `runs/`.
 
+## Recording data
+
+Before extracting frames or reusing recordings, read [docs/data-info.md](docs/data-info.md)
+for storage locations and prior sampling windows.
+
 ## GitHub workflow
 
 - Ask for explicit approval before merging any pull request. Before starting a

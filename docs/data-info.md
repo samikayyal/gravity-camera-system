@@ -1,4 +1,4 @@
-# Data folder layout
+# Data information
 
 Find footage and annotations under `recordings/` by camera and recording. Open
 `datasets/` when you need the exact images and labels used to train or score
@@ -8,7 +8,7 @@ the model.
 data/
 ├── best.pt                                 Selected Camera 1 person detector
 ├── raw/
-│   └── camera-01/2026-11-14_1800-1900/     Original CCTV segments
+│   └── camera-01/<CCTV export>/           Original CCTV segments
 ├── recordings/
 │   ├── camera-01/
 │   │   ├── camera_1_1/
@@ -18,7 +18,9 @@ data/
 │   │   ├── camera_1_20261114_1830-1900/
 │   │   ├── camera_1_20261126_1900-1930/
 │   │   ├── camera_1_20261203_1905-1925/
-│   │   └── camera_1_20261203_1925-2010/
+│   │   ├── camera_1_20261203_1925-2010/
+│   │   ├── camera_1_20261208_20261210_reclining_beanbags/
+│   │   └── camera_1_20261208_20261210_reclining_beanbags_3s/
 │   └── camera-03/
 │       └── Camera 3/
 └── datasets/
@@ -30,6 +32,42 @@ data/
 `raw/` holds the original files exported by the CCTV system. The two segments
 in the November 14 Camera 1 session are the source for the `1800-1830` and
 `1830-1900` clips under `recordings/camera-01/`.
+
+## Source coverage
+
+For other recordings with extracted frames, assume the sampling window spans
+the full duration of each source video. A sampling window describes where
+frames were selected. The recording's manifest, when available, gives the exact
+frames used.
+
+### Camera 1 reclining and beanbag selection
+
+The offsets below are `MM:SS` from the start of each original MP4. Only these
+windows are selected for this batch. File paths are relative to
+`data/raw/camera-01/`. Footage outside the listed offsets, including the second
+December 8 segment, remains available for future selection.
+
+| Date | CCTV export folder | Source MP4 | Selected offsets |
+| --- | --- | --- | --- |
+| 2026-12-08 | `Camera_01_Gravity_CCTV_Gravity_CCTV_20261210214414` | `Camera_01_Gravity_CCTV_20261208171500_20261208172918_402676.mp4` | 00:29–00:36, 02:46–03:12, 04:18–04:45, 05:05–07:00, 09:24–10:17 |
+| 2026-12-10 | `Camera_01_Gravity_CCTV_Gravity_CCTV_20261210214041` | `Camera_01_Gravity_CCTV_20261210185500_20261210190651_190018.mp4` | 07:38–07:48 |
+| 2026-12-10 | `Camera_01_Gravity_CCTV_Gravity_CCTV_20261210214041` | `Camera_01_Gravity_CCTV_20261210190652_20261210191459_390246.mp4` | 03:00–03:23, 03:32–03:39, 04:01–04:09, 04:51–05:07, 06:15–06:30, 07:26–07:48 |
+
+The three-second batch contains 117 full-resolution images. Sampling starts at
+the first timestamp of each window and advances by exactly three seconds within
+that window. Under `data/recordings/camera-01/`, the
+`camera_1_20261208_20261210_reclining_beanbags_3s/` folder contains the CVAT
+image ZIP, contact sheets, 181 draft `person` boxes from `data/best.pt` in a
+CVAT 1.1 annotation ZIP, and a `sampling-manifest.json` mapping each image to
+its original MP4 and zero-based frame number. The folder without the `_3s`
+suffix holds the original 84-image batch.
+
+For training from CVAT job `4816464`, use the `_3s` recording's
+`reviewed/images/` and `reviewed/labels/`. This selection contains 110 reviewed
+images and 204 person boxes. It excludes CVAT frames 55–59, 63, and 65 using
+the job's zero-based numbering. `reviewed/selection.json` records the removed
+filenames and source offsets, and `reviewed/cvat_export.zip` preserves the
+original annotation export from CVAT.
 
 ## Inside a recording
 
